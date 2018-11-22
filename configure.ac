@@ -25,7 +25,7 @@ dnl Process this file with autoconf to create configure.
 AC_PREREQ([2.60])
 AC_INIT([xcmsdb],
 	[1.0.5],
-	[https://bugs.freedesktop.org/enter_bug.cgi?product=xorg],
+	[https://gitlab.freedesktop.org/xorg/app/xcmsdb/issues],
 	[xcmsdb])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_SRCDIR([Makefile.am])
