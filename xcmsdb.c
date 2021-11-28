@@ -834,7 +834,7 @@ _XcmsGetElement(int format, char **pValue, unsigned long *pCount)
 
 /*
  *	NAME
- *		_XcmsGetProperty -- Determine the existance of a property
+ *		_XcmsGetProperty -- Determine the existence of a property
  *
  *	SYNOPSIS
  */

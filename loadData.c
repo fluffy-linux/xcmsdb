@@ -653,7 +653,7 @@ ProcessIProfile(FILE *stream, XDCCC_Correction *pCorrection)
 			pIRec++;
 		    } else {
 			short tmp;
-			/* Note ansi C can handle 0x preceeding hex number */
+			/* Note ANSI C can handle 0x preceding hex number */
 			if (sscanf(ptoken, "%hi", &tmp) != 1) {
 			    fprintf(stderr,
 			    "Line %d: invalid Intensity Profile value %s\n",
