@@ -286,7 +286,7 @@ PrintTableType1(int format, char **pChar, unsigned long *pCount)
  *
  */
 {
-    int count;
+    unsigned int count;
     unsigned int max_index;
     unsigned short hValue;
     XcmsFloat fValue;
