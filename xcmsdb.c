@@ -758,7 +758,7 @@ RemoveSCCData(Display *dpy, Window root, int colorFlag)
         else {
             printf("Deleting property %s\n", XDCCC_MATRIX_ATOM_NAME);
             XDeleteProperty(dpy, root, MatricesAtom);
-            XFree((char *) ret_prop);
+            XFree(ret_prop);
         }
 
         CorrectAtom = XInternAtom(dpy, XDCCC_CORRECT_ATOM_NAME, True);
@@ -774,7 +774,7 @@ RemoveSCCData(Display *dpy, Window root, int colorFlag)
         else {
             printf("Deleting property %s\n", XDCCC_CORRECT_ATOM_NAME);
             XDeleteProperty(dpy, root, CorrectAtom);
-            XFree((char *) ret_prop);
+            XFree(ret_prop);
         }
     }
 #ifdef GRAY
@@ -793,7 +793,7 @@ RemoveSCCData(Display *dpy, Window root, int colorFlag)
         else {
             printf("Deleting property %s\n", XDCCC_SCREENWHITEPT_ATOM_NAME);
             XDeleteProperty(dpy, root, MatricesAtom);
-            XFree((char *) ret_prop);
+            XFree(ret_prop);
         }
 
         CorrectAtom = XInternAtom(dpy, XDCCC_GRAY_CORRECT_ATOM_NAME, True);
@@ -810,7 +810,7 @@ RemoveSCCData(Display *dpy, Window root, int colorFlag)
         else {
             printf("Deleting property %s\n", XDCCC_GRAY_CORRECT_ATOM_NAME);
             XDeleteProperty(dpy, root, CorrectAtom);
-            XFree((char *) ret_prop);
+            XFree(ret_prop);
         }
     }
 #endif                          /* GRAY */
