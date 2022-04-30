@@ -1612,6 +1612,7 @@ LoadSCCData(Display *pDpy, int screenNumber, const char *filename,
                             "Line %d: invalid table type specified -- %s\n",
                             linenum, buf);
                     closeS(stream, CorrectionHead);
+                    free(pCurrent);
                     return (0);
                 }
 
@@ -1620,6 +1621,7 @@ LoadSCCData(Display *pDpy, int screenNumber, const char *filename,
                             "Line %d: invalid number of tables specified -- %s\n",
                             linenum, buf);
                     closeS(stream, CorrectionHead);
+                    free(pCurrent);
                     return (0);
                 }
 
@@ -1631,6 +1633,7 @@ LoadSCCData(Display *pDpy, int screenNumber, const char *filename,
                                 "Line %d: invalid number of tables (must be 0, 1, or 3)\n",
                                 linenum);
                         closeS(stream, CorrectionHead);
+                        free(pCurrent);
                         return (0);
                     }
                 }
@@ -1653,6 +1656,7 @@ LoadSCCData(Display *pDpy, int screenNumber, const char *filename,
                                 "Line %d: Could not allocate Red Intensity Table\n",
                                 linenum);
                         closeS(stream, CorrectionHead);
+                        free(pCurrent);
                         return (0);
                     }
                     pCurrent->pGreenTbl = calloc(1, sizeof(IntensityTbl));
@@ -1661,6 +1665,8 @@ LoadSCCData(Display *pDpy, int screenNumber, const char *filename,
                                 "Line %d: Could not allocate Green Intensity Table\n",
                                 linenum);
                         closeS(stream, CorrectionHead);
+                        free(pCurrent->pRedTbl);
+                        free(pCurrent);
                         return (0);
                     }
                     pCurrent->pBlueTbl = calloc(1, sizeof(IntensityTbl));
@@ -1669,6 +1675,9 @@ LoadSCCData(Display *pDpy, int screenNumber, const char *filename,
                                 "Line %d: Could not allocate Blue Intensity Table",
                                 linenum);
                         closeS(stream, CorrectionHead);
+                        free(pCurrent->pRedTbl);
+                        free(pCurrent->pGreenTbl);
+                        free(pCurrent);
                         return (0);
                     }
                     if (!ProcessIProfile(stream, pCurrent)) {
@@ -1682,6 +1691,7 @@ LoadSCCData(Display *pDpy, int screenNumber, const char *filename,
                                 "Line %d: Could not allocate Red Intensity Table",
                                 linenum);
                         closeS(stream, CorrectionHead);
+                        free(pCurrent);
                         return (0);
                     }
                     pCurrent->pGreenTbl = pCurrent->pRedTbl;
