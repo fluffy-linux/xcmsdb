@@ -1303,10 +1303,8 @@ ParseVisualOptions(Display *pDpy, XDCCC_Correction *pCorrection, char *pbuf)
     char *value;
     XVisualInfo *vinfo;
     int n_matches;
-    char delims[8];
+    const char *delims = DATA_DELIMS ":";
 
-    strcpy(delims, DATA_DELIMS);
-    strcat(delims, ":");
     pCorrection->visual_info_mask = VisualNoMask;
     key = strtok(pbuf, delims);
     do {
