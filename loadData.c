@@ -295,13 +295,11 @@ SCScrnClassStringOf(int id)
 static void
 closeS(FILE *stream, XDCCC_Correction *pCorrection)
 {
-    XDCCC_Correction *pNext;
-
     if (stream) {
         fclose(stream);
     }
     while (pCorrection) {
-        pNext = pCorrection->next;
+        XDCCC_Correction *pNext = pCorrection->next;
         free(pCorrection);
         pCorrection = pNext;
     }
@@ -322,8 +320,7 @@ ProcessColorimetric(FILE *stream, XDCCC_Matrix *pMatrix, int VisualFlag)
 {
     char buf[BUFSIZ];
     char keyword[BUFSIZ];
-    char token[BUFSIZ], *ptoken;
-    int  ntok;
+    char token[BUFSIZ];
     unsigned int matrices_processed = 0;
 		/* bit 0 for XYZtoRGB matrix */
 		/* bit 1 for RGBtoXYZ matrix */
@@ -336,7 +333,9 @@ ProcessColorimetric(FILE *stream, XDCCC_Matrix *pMatrix, int VisualFlag)
     XcmsFloat *pElement = NULL;
 
     while ((nextline(buf, BUFSIZ, stream)) != NULL) {
-        if ((ntok = sscanf(buf, "%s %s", keyword, token)) > 0) {
+        int ntok = sscanf(buf, "%s %s", keyword, token);
+
+        if (ntok > 0) {
             switch (SCKeyOf(keyword)) {
             case XYZTORGBMAT_BEGIN:
                 if (VisualFlag != VIDEO_RGB) {
@@ -448,7 +447,7 @@ ProcessColorimetric(FILE *stream, XDCCC_Matrix *pMatrix, int VisualFlag)
                 break;
 #endif /* GRAY */
             case DATA:
-                for (ptoken = strtok(buf, DATA_DELIMS); ptoken != NULL;
+                for (char *ptoken = strtok(buf, DATA_DELIMS); ptoken != NULL;
                      ptoken = strtok(NULL, DATA_DELIMS)) {
                     if (sscanf(ptoken, "%lf", pElement) != 1) {
                         if (VisualFlag == VIDEO_RGB) {
@@ -516,8 +515,7 @@ static int
 ProcessIProfile(FILE *stream, XDCCC_Correction *pCorrection)
 {
     char buf[BUFSIZ];
-    char *keyword;
-    char *tableStr, *sizeStr, *ptoken;
+    char *tableStr, *sizeStr;
     int  size;
     int  state = 0;
          /************************************************
@@ -529,7 +527,9 @@ ProcessIProfile(FILE *stream, XDCCC_Correction *pCorrection)
     IntensityRec *pIRec = NULL;
 
     while ((nextline(buf, BUFSIZ, stream)) != NULL) {
-        ptoken = keyword = strtok(buf, DATA_DELIMS);
+        char *ptoken = strtok(buf, DATA_DELIMS);
+        char *keyword = ptoken;
+
         if (keyword != NULL) {
             switch (SCKeyOf(keyword)) {
             case ITBL_BEGIN:
@@ -1133,8 +1133,6 @@ static int
 LoadDataGray(Display *pDpy, window root, int tableType,
              LINEAR_RGB_SCCData *pScreenData, int targetFormat)
 {
-    unsigned char *ret_prop;
-    int count;
     int nLevels;
     unsigned char *pCard8;
     unsigned char *pCard8Array = NULL;
@@ -1143,16 +1141,14 @@ LoadDataGray(Display *pDpy, window root, int tableType,
     unsigned long *pCard32;
     unsigned long *pCard32Array = NULL;
     unsigned long Card32Array[18];
-    int ret_format;
-    unsigned long ret_len, ret_after;
-    Atom MatricesAtom, CorrectAtom, ret_atom;
+    Atom MatricesAtom, CorrectAtom;
     XcmsFloat *pValue;
     int total;
 
     /* Now store the XDCCC_SCREENWHITEPT */
     pCard32 = Card32Array;
     pValue = (XcmsFloat *) pScreenData->XYZtoRGBmatrix;
-    for (count = 0; count < 3; count++) {
+    for (int count = 0; count < 3; count++) {
         *pCard32++ = (unsigned long) (*pValue++ * (XcmsFloat) XDCCC_NUMBER);
     }
     MatricesAtom = XInternAtom(pDpy, XDCCC_SCREENWHITEPT_ATOM_NAME, False);
@@ -1163,6 +1159,11 @@ LoadDataGray(Display *pDpy, window root, int tableType,
     CorrectAtom = XInternAtom(pDpy, XDCCC_GRAY_CORRECT_ATOM_NAME, False);
 
     if (tableType == CORR_TYPE_NONE) {
+        unsigned char *ret_prop;
+        Atom ret_atom;
+        int ret_format;
+        unsigned long ret_len, ret_after;
+
         XGetWindowProperty(pDpy, root, CorrectAtom,
                            0, 5, False, XA_INTEGER,
                            &ret_atom, &ret_format, &ret_len, &ret_after,
@@ -1300,7 +1301,6 @@ static int
 ParseVisualOptions(Display *pDpy, XDCCC_Correction *pCorrection, char *pbuf)
 {
     char *key;
-    char *value;
     XVisualInfo *vinfo;
     int n_matches;
     const char *delims = DATA_DELIMS ":";
@@ -1309,8 +1309,8 @@ ParseVisualOptions(Display *pDpy, XDCCC_Correction *pCorrection, char *pbuf)
     key = strtok(pbuf, delims);
     do {
         long tmp;
+        char *value = strtok(NULL, delims);
 
-        value = strtok(NULL, delims);
         if ((key == NULL) || (value == NULL)) {
             return (0);
         }
