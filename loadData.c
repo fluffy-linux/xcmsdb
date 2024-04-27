@@ -61,7 +61,7 @@
  *
  */
 
-typedef struct _DefineEntry {
+typedef const struct _DefineEntry {
     const char	*pString;
     int		define;
 } DefineEntry;
