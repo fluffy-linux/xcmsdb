@@ -284,11 +284,16 @@ SCScrnClassStringOf(int id)
  *		Converts a id to astring
  *
  *	RETURNS
- *		Pointer to string if found; otherwise NULL.
+ *		Pointer to string if found; otherwise "unknown".
  *
  */
 {
-    return (DefineToStr(ScrnClassTbl, id));
+    const char *str = DefineToStr(ScrnClassTbl, id);
+
+    if (str != NULL)
+        return str;
+    else
+        return "unknown";
 }
 
 /* close the stream and return any memory allocated. */
