@@ -338,7 +338,7 @@ ProcessColorimetric(FILE *stream, XDCCC_Matrix *pMatrix, int VisualFlag)
     XcmsFloat *pElement = NULL;
 
     while ((nextline(buf, BUFSIZ, stream)) != NULL) {
-        int ntok = sscanf(buf, "%s %s", keyword, token);
+        int ntok = sscanf(buf, "%1023s %1023s", keyword, token);
 
         if (ntok > 0) {
             switch (SCKeyOf(keyword)) {
