@@ -549,7 +549,7 @@ ProcessIProfile(FILE *stream, XDCCC_Correction *pCorrection)
                     sscanf(sizeStr, "%d", &size) != 1) {
                     fprintf(stderr,
                             "Line %d: invalid Intensity Table size, %s.\n",
-                            linenum, sizeStr);
+                            linenum, sizeStr ? sizeStr : "\"\"");
                     return (0);
                 }
                 if (size < 0) {
