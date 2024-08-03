@@ -191,10 +191,10 @@ DefineToStr(DefineEntry pde[],  /* IN: table of X string-define pairs */
             int id)             /* IN: id to be looked up in that table   */
 /*
  *	DESCRIPTION
- *		Converts a string to an integer define.
+ *		Converts an integer define to a string.
  *
- *		Looks up the string in the table and returns the integer
- *		associated with the string.
+ *		Looks up the integer in the table and returns the string
+ *		associated with the integer.
  *
  *		Later may need similar function for unsigned long define.
  *
@@ -202,7 +202,7 @@ DefineToStr(DefineEntry pde[],  /* IN: table of X string-define pairs */
  *
  *	RETURNS
  *		The int equivalent of the defined string.
- *		-1 if the string is not found in table
+ *		NULL if the string is not found in table
  *
  */
 {
