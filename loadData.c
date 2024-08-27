@@ -37,6 +37,10 @@
  *      INCLUDES
  */
 
+#ifdef HAVE_CONFIG_H
+#include "config.h"
+#endif
+
 #include <X11/Xos.h>
 #include <sys/stat.h>
 #include <stdio.h>
