@@ -126,7 +126,8 @@ main(int argc, char *argv[])
                 filename = NULL;
                 continue;
             }
-            else if (optionmatch("-help", arg, 1)) {
+            else if (optionmatch("-help", arg, 1) ||
+                     (strcmp("--help", arg) == 0)) {
                 Syntax(0);
                 /* doesn't return */
             }
@@ -166,7 +167,8 @@ main(int argc, char *argv[])
                 continue;
 #endif                          /* GRAY */
             }
-            else if (optionmatch("-version", arg, 1)) {
+            else if (optionmatch("-version", arg, 1) ||
+                     (strcmp("--version", arg) == 0)) {
                 puts(PACKAGE_STRING);
                 exit(0);
             }
